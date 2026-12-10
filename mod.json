@@ -1,0 +1,12 @@
+{
+  "geode": "6.1.0",
+  "gd": { "win": "2.2091" },
+  "version": "v1.0.0",
+  "id": "drain.buffy_wuffy",
+  "name": "Buffy Wuffy",
+  "developer": "Drain",
+  "description": "Small early-click buffer.",
+  "settings": {
+    "ticks": { "type": "int", "name": "Buffer ticks", "default": 4, "min": 1, "max": 12 }
+  }
+}
