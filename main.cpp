@@ -44,3 +44,36 @@ class $modify(Buffy, GJBaseGameLayer) {
         GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
     }
 };
+#include <Geode/modify/PlayLayer.hpp>
+
+static int sinceClick = -1;
+
+class $modify(TrainerInput, GJBaseGameLayer) {
+    void handleButton(bool down, int button, bool isPlayer1) {
+        if (down && button == 1) sinceClick = 0;
+        GJBaseGameLayer::handleButton(down, button, isPlayer1);
+    }
+
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
+        if (!isHalfTick && sinceClick >= 0) sinceClick++;
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
+    }
+};
+
+class $modify(TrainerDeath, PlayLayer) {
+    void destroyPlayer(PlayerObject* player, GameObject* object) {
+        if (m_isPracticeMode && object != m_anticheatSpike && sinceClick >= 0) {
+            Notification::create(
+                fmt::format("clicked {} ticks before death", sinceClick),
+                NotificationIcon::None, 1.f
+            )->show();
+            sinceClick = -1;
+        }
+        PlayLayer::destroyPlayer(player, object);
+    }
+
+    void resetLevel() {
+        sinceClick = -1;
+        PlayLayer::resetLevel();
+    }
+};
